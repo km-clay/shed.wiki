@@ -4,3 +4,4 @@ This is a general knowledge base of many shed-specific features. General POSIX s
 
 Table of Contents:
 * [Autocmds](./Autocmds)
+* [Command History](./Command-History)
