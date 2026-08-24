@@ -4,6 +4,13 @@
 * Each entry stores timestamp, working directory, runtime duration in milliseconds, and exit code.
 * Safe writes: SQLite's transaction model means a hard kill mid-write won't leave your history file in a broken state.
 
+## Using History
+
+Navigating your command history can be done in several ways. There is the usual up/down arrow key navigation and `Ctrl+R` command searching, but `shed` also supports some other methods:
+* `!` - Like `bash`, the `!` character can be used to recall commands from history. For example, `!ls` will recall the most recent command that started with `ls`. `!!` recalls the last command, and `!-2` recalls the second-to-last command. `!$` recalls the last argument of the previous command, and `!*` recalls all arguments of the previous command. Submitting the command will expand it in the prompt so you can see what's actually about to get executed before you submit it.
+* Autosuggestion - as you type, `shed` will suggest commands from your history that match what you've typed so far. You can accept the suggestion by pressing the right arrow key or `Ctrl+S`. You can also incrementally accept suggestions in `normal` mode by moving the cursor into the ghost text.
+* History Join - Holding `Ctrl`/`Shift` as you navigate up and down your command history with the arrow keys will alter the behavior of the navigation: instead of fully replacing the buffer content, consecutive commands will be joined into a single command at a separator. `Ctrl` joins the commands with `;`, and `Shift` joins them with `&&`. This allows you to quickly turn a sequence of commands into a single one.
+
 ## `hist` builtin
 
 The `hist` builtin provides tooling for querying the history database for specific commands. The builtin uses flags that can be composed with one another to create pseudo-SQL queries. The flags are outlined below:
@@ -44,10 +51,3 @@ The `hist` builtin's other flags are
 ## Importing Command History
 
 As noted above, the `hist` builtin supports importing history from known existing shell history formats. `shed` currently supports importing shell history from `bash`, `zsh`, and `fish`. The `hist` command's `--import <src>` flag can take either a shell name, or a literal path to a file as arguments. When given a shell name, it will check that shell's default location for the history file. When given a file, it will attempt to identify the format and then deserialize if it is well formed.
-
-## Using History
-
-Navigating your command history can be done in several ways. There is the usual up/down arrow key navigation and `Ctrl+R` command searching, but `shed` also supports some other methods:
-* `!` - The `!` character can be used to recall commands from history. For example, `!ls` will recall the most recent command that started with `ls`. `!!` recalls the last command, and `!-2` recalls the second-to-last command. `!$` recalls the last argument of the previous command, and `!*` recalls all arguments of the previous command. Submitting the command will expand it in the prompt so you can see what's actually about to get executed before you submit it.
-* Autosuggestion - as you type, `shed` will suggest commands from your history that match what you've typed so far. You can accept the suggestion by pressing the right arrow key or `Ctrl+S`. You can also incrementally accept suggestions in `normal` mode by moving the cursor into the ghost text.
-* History Join - Holding `Ctrl`/`Shift` as you navigate up and down your command history with the arrow keys will alter the behavior of the navigation: instead of fully replacing the buffer content, consecutive commands will be joined into a single command at a separator. `Ctrl` joins the commands with `;`, and `Shift` joins them with `&&`. This allows you to quickly turn a sequence of commands into a single one.
