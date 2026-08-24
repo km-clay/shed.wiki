@@ -1,5 +1,3 @@
-# Autocmds
-
 The `autocmd` builtin registers shell commands to run on specific events. Many events expose context variables that autocmds can use for conditional logic.
 
 Examples:
