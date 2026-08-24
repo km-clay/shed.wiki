@@ -1,5 +1,5 @@
 # Line Editor
-`shed`'s line editor is a modal text editor written from scratch, based on `vim`. It can operate in both `vi`-like and `emacs`-like modes, per POSIX.
+`shed`'s line editor is a modal text editor written from scratch, based on `vim`. It can operate in both `vi`-like and `emacs`-like modes, per POSIX. `shed`'s line editor puts a strong focus on making multi-line editing a first-class aspect of writing commands.
 
 ## Modes
 
@@ -19,8 +19,7 @@ A secondary command prompt that has many tools for both controlling the line edi
 A full list of `ex mode` commands and more can be found [here](here).
 
 ## Editing files
-`:r <
-`:w <file>` allows you to write the buffer to a file
+`:r <file>` allows you to read a file into the buffer, and `:w <file>` allows you to write the buffer to a file. This allows for fast iteration when writing `shed` scripts; since multi-line editing is first class, you can easily write and test the entire script in the repl, without having to jump between an editor and a shell. Once it is working as expected, write it to a file for later use.
 
 ## Quirks
 `shed`'s line editor by default does its best to reconcile the meaning of certain keys based on the position of the cursor. Since the line editor is essentially a text editor and is meant to be used like one, `Enter` and `Tab` mean different things depending on where the cursor is.
