@@ -30,7 +30,7 @@ The shell responds with a result followed by `\n`. Mutation requests respond wit
 
 ```bash
 # one-shot form
-sock -U "$SHED_SOCK" --oneshot "msg::status::hello world"
+sock -U "$SHED_SOCK" --oneshot "msg::status::hello world" &
 
 # open connection on a file descriptor
 sock -U "$SHED_SOCK" '5'
