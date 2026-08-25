@@ -1,5 +1,5 @@
 # Ex Mode
-Ex mode is a secondary command prompt that can be accessed as a peripheral to the main prompt. It has its own set of built-in commands that can affect the state of the line editor, and it can also execute arbitrary shell commands with `!`. While `ex-mode` is inspired by the `vim` feature of the same name, both the `emacs` and `vi` keybind styles can access it. `emacs` uses `Alt+;`, while `vi` uses `:`.
+Ex mode is a secondary command prompt that can be accessed as a peripheral to the main prompt. It has its own set of built-in commands that can affect the state of the line editor, and it can also execute arbitrary shell commands with `!`.
 
 ## Ex Commands
 | Command                        | Description                                                                            |
