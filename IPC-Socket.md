@@ -37,7 +37,7 @@ sock -U "$SHED_SOCK" '5'
 printf "msg::status::hello world" >&5
 ```
 
-Any tool that speaks with Unix sockets (`socat`, `nc -U` etc) work just as well for this purpose.
+Any tool that speaks with Unix sockets (`socat`, `nc -U` etc) will work just as well for this purpose.
 
 The one thing to keep in mind is that the shell *cannot query its own socket*. This is because `shed` is single threaded, and only reads from the socket upon returning to the prompt. Socket connections must be opened from a separate process. Backgrounding commands with `&` makes this simple.
 
