@@ -66,6 +66,7 @@ Table of Contents:
   * [Enabling](./Syntax-Highlighting#enabling)
   * [Color Descriptions](./Syntax-Highlighting#color-descriptions)
   * [Highlight Categories](./Syntax-Highlighting#highlight-categories)
+  * [Command Wrappers](./Syntax-Highlighting#command-wrappers)
 * [Autoloading](./Autoloading)
   * [How names resolve](./Autoloading#how-names-resolve)
   * [Functions](./Autoloading#functions)

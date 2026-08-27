@@ -75,3 +75,18 @@ Each category below is a `highlight.*` option. Setting it changes the color of t
 The `argument_file` styling depends on `highlight.check_files` being enabled - it's what lets `shed` know an argument points at a real file. Likewise, `highlight.directory` (command-position directories) relies on both `check_files` and `core.autocd`. If you turn `check_files` off for speed, both fall back to the plain `argument`/`invalid_command` styling.
 
 Since every value is a full color description, you can restyle the whole editor to match a theme by dropping a block of `shopt highlight.*` lines into your rc file (see [[Configuration]]) - or snapshot your live colors into one with `genrc -s`.
+
+## Command Wrappers
+
+Some commands run *another* command passed as their argument, for instance: `sudo ls`, `env FOO=bar make`, `nice -n10 build`. For highlighting, the wrapped word (`ls`, `make`, `build`) is still in **command position**, so `shed` highlights and validates it as a command rather than as a plain argument. Without this, a typo like `sudo lx` would be painted as an ordinary argument instead of being flagged with `highlight.invalid_command`.
+
+`shed` recognizes a built-in set of these wrappers out of the box: `sudo`, `doas`, `pkexec`, `run0`, `env`, `nice`, `ionice`, `nohup`, `setsid`, `unshare`, `strace`, `valgrind`, `command`, `builtin`, `exec`, and more. The word immediately following any of them is treated and validated as the command.
+
+If you have your own wrapper that ultimately execs its argument, add it to the `SHED_EXEC_WRAPPERS` array and the highlighter treats it the same way:
+
+```sh
+SHED_EXEC_WRAPPERS+=(invoke)
+invoke ls        # `ls` is highlighted as a command, not an argument
+```
+
+Your entries extend the built-in list rather than replacing it.
