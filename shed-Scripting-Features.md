@@ -46,7 +46,7 @@ In this case, the `catch` arm will do nothing, and the script will continue exec
 
 ## The `defer` Block
 
-The `defer` keyword allows you to register a command to be executed once a scope is exited. Deferrred commands fire in LIFO order (most recently registered first) regardless of whether the scope exits normally, via `return`, `break`/`continue`, `exit`, etc. It will also make a best-effort attempt at firing even in the event of a forced close, via signal or something similar.
+The `defer` keyword allows you to register a command to be executed once a scope is exited. Deferred commands fire in LIFO order (most recently registered first) regardless of whether the scope exits normally, via `return`, `break`/`continue`, `exit`, etc. It will also make a best-effort attempt at firing even in the event of a forced close, via signal or something similar.
 
 This allows you to manage the lifetime of resources in a more structured way, similar to how `defer` works in languages like Go. For example, you can use `defer` to ensure that temporary files are cleaned up, file descriptors are closed, locks are released, etc. even if an error occurs.
 
