@@ -4,12 +4,6 @@ This is a general knowledge base of many shed-specific features. General POSIX s
 
 Table of Contents:
 * [Autocmds](./Autocmds)
-* [Autoloading](./Autoloading)
-  * [How names resolve](./Autoloading#how-names-resolve)
-  * [Functions](./Autoloading#functions)
-  * [Completions](./Autoloading#completions)
-  * [Help pages](./Autoloading#help-pages)
-  * [When changes take effect](./Autoloading#when-changes-take-effect)
 * [Command History](./Command-History)
   * [Location](./Command-History#location)
   * [Using History](./Command-History#using-history)
@@ -72,3 +66,9 @@ Table of Contents:
   * [Enabling](./Syntax-Highlighting#enabling)
   * [Color Descriptions](./Syntax-Highlighting#color-descriptions)
   * [Highlight Categories](./Syntax-Highlighting#highlight-categories)
+* [Autoloading](./Autoloading)
+  * [How names resolve](./Autoloading#how-names-resolve)
+  * [Functions](./Autoloading#functions)
+  * [Completions](./Autoloading#completions)
+  * [Help pages](./Autoloading#help-pages)
+  * [When changes take effect](./Autoloading#when-changes-take-effect)
