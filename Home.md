@@ -3,29 +3,35 @@ Welcome to the shed wiki!
 This is a general knowledge base of many shed-specific features. General POSIX stuff won't be found here.
 
 Table of Contents:
-* [Autocmds](./Autocmds) - Register commands to be executed automatically on certain shell events
-* [Command History](./Command-History) - `shed`'s command history implementation
+* [Autocmds](./Autocmds)
+* [Autoloading](./Autoloading)
+  * [How names resolve](./Autoloading#how-names-resolve)
+  * [Functions](./Autoloading#functions)
+  * [Completions](./Autoloading#completions)
+  * [Help pages](./Autoloading#help-pages)
+  * [When changes take effect](./Autoloading#when-changes-take-effect)
+* [Command History](./Command-History)
   * [Location](./Command-History#location)
   * [Using History](./Command-History#using-history)
   * [hist builtin](./Command-History#hist-builtin)
   * [Importing Command History](./Command-History#importing-command-history)
-* [Configuration](./Configuration) - Runtime command file handling
+* [Configuration](./Configuration)
   * [Generating an rc file](./Configuration#generating-an-rc-file)
   * [Command-line flags](./Configuration#command-line-flags)
   * [The shopt builtin](./Configuration#the-shopt-builtin)
     * [Setting and querying](./Configuration#setting-and-querying)
     * [Relationship to set](./Configuration#relationship-to-set)
     * [Namespaces](./Configuration#namespaces)
-* [Ex Mode](./Ex-Mode) - Ex mode commands and grammar docs
+* [Ex Mode](./Ex-Mode)
   * [Ex Commands](./Ex-Mode#ex-commands)
   * [Custom Commands](./Ex-Mode#custom-commands)
   * [Shell Commands](./Ex-Mode#shell-commands)
   * [Line Addressing](./Ex-Mode#line-addressing)
-* [Interactive Documentation](./Interactive-Documentation) - Documentation for the help builtin
+* [Interactive Documentation](./Interactive-Documentation)
   * [Help Builtin](./Interactive-Documentation#help-builtin)
   * [Navigation](./Interactive-Documentation#navigation)
   * [Markup Language](./Interactive-Documentation#markup-language)
-* [IPC Socket](./IPC-Socket) - Documentation for `shed`'s IPC socket
+* [IPC Socket](./IPC-Socket)
   * [Protocol](./IPC-Socket#protocol)
   * [Connecting](./IPC-Socket#connecting)
   * [Messages](./IPC-Socket#messages)
@@ -34,15 +40,15 @@ Table of Contents:
   * [Sending Keys](./IPC-Socket#sending-keys)
   * [Subscriptions](./IPC-Socket#subscriptions)
   * [Misc Requests](./IPC-Socket#misc-requests)
-* [Keymaps](./Keymaps) - Keymap registration and grammar
-* [Line Editor](./Line-Editor) - `shed`'s line editor implementation
+* [Keymaps](./Keymaps)
+* [Line Editor](./Line-Editor)
   * [Modes](./Line-Editor#modes)
     * [Emacs Mode](./Line-Editor#emacs-mode)
     * [Vi Mode](./Line-Editor#vi-mode)
     * [Ex Mode](./Line-Editor#ex-mode)
   * [Editing files](./Line-Editor#editing-files)
   * [Quirks](./Line-Editor#quirks)
-* [Prompt](./Prompt) - Prompt expansion and the status line
+* [Prompt](./Prompt)
   * [Escape Sequences](./Prompt#escape-sequences)
   * [Colors and Styling](./Prompt#colors-and-styling)
   * [Embedding Command Output](./Prompt#embedding-command-output)
@@ -51,7 +57,7 @@ Table of Contents:
   * [Prompt Options](./Prompt#prompt-options)
   * [Using Escapes Anywhere](./Prompt#using-escapes-anywhere)
   * [The Status Line](./Prompt#the-status-line)
-* [shed Scripting Features](./shed-Scripting-Features) - `shed`'s extensions for the POSIX shell scripting language
+* [shed Scripting Features](./shed-Scripting-Features)
   * [The try Block](./shed-Scripting-Features#the-try-block)
   * [The defer Block](./shed-Scripting-Features#the-defer-block)
     * [Basic Usage](./shed-Scripting-Features#basic-usage)
@@ -62,7 +68,7 @@ Table of Contents:
     * [quote](./shed-Scripting-Features#quote)
     * [unquote](./shed-Scripting-Features#unquote)
     * [SQR structure](./shed-Scripting-Features#sqr-structure)
-* [Syntax Highlighting](./Syntax-Highlighting) - Customization for the syntax highlighter
+* [Syntax Highlighting](./Syntax-Highlighting)
   * [Enabling](./Syntax-Highlighting#enabling)
   * [Color Descriptions](./Syntax-Highlighting#color-descriptions)
   * [Highlight Categories](./Syntax-Highlighting#highlight-categories)
