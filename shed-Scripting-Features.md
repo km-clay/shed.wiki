@@ -82,6 +82,21 @@ In other shells, scopes are typically limited to function boundaries, but `shed`
 | Compound command bodies (`if`,`for`...)  | Fires on exit from the compound command body |
 | The shell itself                         | Fires on exit from the shell                 |
 
+For loops (`for`, `while`, `until`), each **iteration** of the body is its own scope, so a defer registered inside the loop fires at the end of that iteration rather than accumulating until the loop finishes.
+
+#### Exiting from a deferred command
+
+Calling `exit` from *inside* a deferred command is a deliberate hard-stop: it terminates the shell immediately with the given status and does **not** run any remaining or outer-scope defers. This differs from a plain `exit` in normal code, which unwinds cleanly and *does* fire pending defers on the way out.
+
+```sh
+outer() { defer echo "outer cleanup"; inner; }
+inner() { defer exit 3; echo working; }
+
+outer      # prints "working", then exits 3. "outer cleanup" is skipped
+```
+
+`defer` is itself cleanup code, so an `exit` within it means "we're done, stop everything now." The exit status is still reported correctly, and the shell's `EXIT` trap (if set) still runs.
+
 #### Expansion
 
 The registered command's arguments are expanded *on registration*, not on execution. This means that the deferred command holds the values that were live when `defer` ran, not the values at scope exit.
