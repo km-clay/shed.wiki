@@ -52,7 +52,7 @@ This allows you to manage the lifetime of resources in a more structured way, si
 
 #### Basic Usage
 
-The body is a singnle command. For simple cleanup, that command is usually all that's needed:
+The body is a single command. For simple cleanup, that command is usually all that's needed:
 ```sh
 tmpdir=$(mktemp -d)
 defer rm -rf "$tmpdir"
@@ -95,7 +95,7 @@ inner() { defer exit 3; echo working; }
 outer      # prints "working", then exits 3. "outer cleanup" is skipped
 ```
 
-`defer` is itself cleanup code, so an `exit` within it means "we're done, stop everything now." The exit status is still reported correctly, and the shell's `EXIT` trap (if set) still runs.
+`defer` is itself cleanup code, so an `exit` within it means "we're done, stop everything now." The exit status is still reported, and the shell's `EXIT` trap (if set) still runs.
 
 #### Expansion
 
@@ -127,7 +127,7 @@ exit 0 # prints "after"
 
 #### Error Handling
 
-The deferred command runs in its own execution context. Failures within the body respect `set -e` at trigger time, but a failed defer body does not propagate out of the scope. Errors are reports to stderr but do not abort the surrounding execution.
+The deferred command runs in its own execution context. Failures within the body respect `set -e` at trigger time, but a failed defer body does not propagate out of the scope. Errors are reported to stderr but do not abort the surrounding execution.
 
 If you wish for cleanup failure to be loud and fatal, that requires being explicit:
 ```bash

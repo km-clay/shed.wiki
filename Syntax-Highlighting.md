@@ -1,4 +1,4 @@
-`shed` highlights the command line as you type it. Highlighting colors commands, keywords, strings, variables, operators, and more, and flagging things like unknown commands in red before you ever hit enter. Every color is configurable through the `highlight.*` `shopt` namespace. The highlighter uses `shed`'s lexer and parser internally, so it can be used to see exactly how `shed` will interpret the line before you submit it.
+`shed` highlights the command line as you type it. Highlighting colors commands, keywords, strings, variables, operators, and more, and flags things like unknown commands in red before you ever hit enter. Every color is configurable through the `highlight.*` `shopt` namespace. The highlighter uses `shed`'s lexer and parser internally, so it can be used to see exactly how `shed` will interpret the line before you submit it.
 
 ## Enabling
 
