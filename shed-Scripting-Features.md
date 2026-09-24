@@ -136,7 +136,9 @@ defer { cleanup || exit 1; }
 
 ## Shell Quoted Records (SQR)
 
-"Shell Quoted Records" is a data format that can be used to maintain the structure of tabular data in a way that survives shell word splitting, and allows for trivial parsing. The main drivers of this format are the `quote` and `unquote` builtins:
+"Shell Quoted Records" is a data format that can be used to maintain the structure of tabular data in a way that survives shell word splitting, and allows for trivial parsing. The idea is to pack arbitrary strings into a format that can be decoded later, and shell-quoting happens to be a great format for round-tripping data. Strings with spaces or shell metacharacters get single quoted, and strings with control bytes (tab, newline, etc) get wrapped in ANSI-C quotes, with the control bytes replaced with their escaped representations (`\n`, `\t`, etc). The result is a data format that can be trivially deserialized using the shell's inherent quote removal and word splitting.
+
+The main drivers of this format are the `quote` and `unquote` builtins:
 
 #### `quote`
 
@@ -144,7 +146,7 @@ Encodes arguments as shell-quoted strings and prints the results to stdout. Outp
 
 #### `unquote`
 
-Decodes shell-quoted arguments and emits the original fields. Has a few different methods for emitting these fields:
+Decodes shell-quoted arguments, performing quote removal and word splitting, then emits the unpacked data. Has a few different methods for emitting the fields:
 * `-v {name}` - join decoded fields with spaces and assign to scalar variable `name`
 * `-a {name}` - join decoded fields with spaces and assign to array variable `name`
 * `-s {sep}` - join decoded fields with `sep` and print to stdout
@@ -154,6 +156,9 @@ The `-0` flag makes `unquote` a viable adapter for many common Unix tools that u
 
 #### SQR structure
 
-In general, fields are separated by spaces outside of quotes, and records are separated by newlines (`\n`). This invariant cannot be broken, so you can confidently split on these two characters to get the original fields and records. The `quote` builtin will never emit a raw newline byte inside a quoted field, so you can always split on newlines to get the original records.
+The structure of SQR output is dead simple, with zero weird exceptions:
 
-SQR allows for extremely composable data handling, for examples see the *quoted-streams* tag by running `help quoted-streams` in the repl.
+1. fields are separated by spaces outside of quotes
+2. records are separated by newlines (`\n`)
+
+This invariant holds for any arbitrary input. SQR allows for extremely composable data handling, for examples see the *quoted-streams* tag by running `help quoted-streams` in the repl.
