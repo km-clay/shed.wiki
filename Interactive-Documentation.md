@@ -7,9 +7,9 @@ If given a topic like `help {topic}`, it will interpret the given topic like so:
 1. if `topic` is an absolute or relative path to an existing file, that file is opened directly.
 2. Otherwise, each directory in `SHED_HPATH` is scanned for a file whose stem (filename without extension) starts with `topic`. The first match wins.
 3. if no filename matches, the help pages included with `shed` are scanned the same way. (those start with `help/`)
-4. If still no match, every page is searched for `*tag*` markers that match `topic`. The highest scoring tag determines which page opens and where the pager lands on that page.
+4. If still no match, every page checked so far is searched for `*tag*` markers that match `topic`. The highest scoring tag determines which page opens and where the pager lands on that page.
 
-The `help` pager has common keybindings for existing pagers like `less`:
+The `help` pager has common keybindings used by existing pagers like `less`:
 * `j` / `Down` - Scroll down one line
 * `k` / `Up` - Scroll up one line
 * `d` / `PageDown` - Scroll down one page
@@ -33,6 +33,7 @@ Help pages use a simple markup language inspired by `vim`'s helpfile format. All
 * `*tag*` - Searchable tag. Becomes the target of `help {tag}` lookups. Rendered bold yellow.
 * `|reference|`/`|ref|(reference)` - Cross-reference link to another help page. When the `|...|(...)` form is used, the left side is used for display and the right side is used for the link target. Rendered bold cyan.
 * ``code`` - Inline code or literal command. Rendered in green.
+* `` \`\`\`code\`\`\` `` - Highlighted code. The content is run through `shed`'s own syntax highlighter, so a shell snippet is coloured the way the line editor would colour it. This is what the bundled pages use for their examples.
 * `#header#` - Header text. Rendered bold magenta.
 * `{keyword}`/`[keyword]` - Word highlighting. Rendered italic.
 * `~~~...~~~` - Raw block. Everything between the triple tildes is rendered literally, with no styling or markup. Useful for including code blocks or other preformatted text.

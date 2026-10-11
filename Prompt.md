@@ -75,7 +75,7 @@ export PS1='$(date +%H:%M) \$ '   # shows the current time
 
 (Disable it with `shopt prompt.substitute=false` if you want a literal `$` in your prompt without escaping it.)
 
-**On-demand Redraw:** Sending `SIGUSR1` to the shell forces it to redraw the prompt. Combined with `\@` or `$(...)`, this enables *asynchronous* prompt content: kick off a slow computation (a git status on a huge repo, say) in the background, have it stash its result somewhere and signal the shell when it's done, and the prompt updates without blocking your typing. The IPC socket's `msg` and `redraw` requests (see [[IPC-Socket]]) are a convenient way to drive this from a background job.
+**On-demand Redraw:** Sending `SIGUSR1` to the shell forces it to redraw the prompt. Combined with `\@` or `$(...)`, this enables *asynchronous* prompt content: kick off a slow computation (a git status on a huge repo, say) in the background, have it stash its result somewhere and signal the shell when it's done, and the prompt updates without blocking your typing. The IPC socket's `msg` and `redraw` requests (see [IPC Socket](./IPC-Socket)) are a convenient way to drive this from a background job.
 
 ## The Right Prompt
 
@@ -97,7 +97,7 @@ The prompt-rendering options are in the `prompt.*` `shopt` namespace:
 | `prompt.substitute`          | run variable/command substitution over the expanded prompt (default `true`) |
 | `prompt.expand_aliases`      | expand aliases visually on the prompt as you type rather than after submitting (default `true`) |
 
-(The `prompt.*` namespace also holds a few completion-related options - see [[Configuration]] for the full list.)
+(The `prompt.*` namespace also holds a few completion-related options - see [Configuration](./Configuration) for the full list.)
 
 ## Using Escapes Anywhere
 

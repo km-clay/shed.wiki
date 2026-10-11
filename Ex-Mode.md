@@ -21,6 +21,17 @@ Ex mode is a secondary command prompt that can be accessed as a peripheral to th
 | `:expand`/`:!expand`           | Perform shell expansion on the current buffer. `!` will remove quotes and split words  |
 | `:help {topic}`                | Runs the `help` builtin for the given `topic`                                          |
 | `:stash [pop]`                 | Save and recall in-progress commands. Check `help stash` for more info                 |
+| `:m {addr}`                    | Move the targeted line(s) to after `addr`.                                             |
+| `:t {addr}`/`:co {addr}`       | Copy (transfer) the targeted line(s) to after `addr`.                                  |
+| `:j`                           | Join the targeted line(s) into one.                                                    |
+| `:tri`                         | Trim trailing whitespace from the targeted line(s).                                    |
+| `:wq`/`:x`                     | Write the buffer and exit.                                                             |
+| `:submit`                      | Submit the buffer for execution.                                                       |
+| `:breakline`                   | Insert a line break at the cursor.                                                     |
+
+Command names are matched by **prefix**, so `:e`, `:ed` and `:edit` are all the same command. Where several names share a prefix the earlier-registered one wins: `:t` and `:tr` both reach `transfer`, so `trim` needs at least `:tri`.
+
+Repeating the last `:s` or `:g` is done by giving it no arguments — a bare `:s` repeats the last substitution, and a bare `:g` repeats the last global.
 
 ### Custom Commands
 

@@ -1,7 +1,7 @@
 # Command History
 
 `shed` uses an `sqlite` database to store your command history. While this is slightly heavier than the usual flat text file approach used by shells like `bash` and `zsh`, it has several advantages:
-* All open `shed` instances read from and write to the same history in real time - commands entered in one terminal are immediately available in all the others via `hist --pull` or `Ctrl + R` history searching.
+* All open `shed` instances read from and write to the same history in real time - commands entered in one terminal are immediately available in all the others via `hist pull` or `Ctrl + R` history searching.
 * Power users can query the database directly with any SQLite tool for custom analysis, rather than needing a custom history file parser
 * Each entry stores timestamp, working directory, runtime duration in milliseconds, and exit code.
 * Safe writes: SQLite's transaction model means a hard kill mid-write won't leave your history file in a broken state.
@@ -39,13 +39,30 @@ The `hist` builtin's other flags are
 |------------------|----------------------------------------------------------------------------------------------------------|
 | `--delete`       | Deletes commands that match the given query. Prints the commands that were deleted, along with the count |
 | `--restore`      | Restores commands that were previously deleted. This only works on the most recent deletion.             |
-| `--import <src>` | Import command history from another shell.                                                               |
 | `--ex`           | Operate on [ex-mode](./Ex-Mode) history instead of shell command history.                                  |
-| `--pull`         | Pulls the latest history from the database and updates the internal "timeline".                          |
+
+## Subcommands
+
+Beyond querying, `hist` takes a subcommand as its first word. With no subcommand it prints the current branch's history, oldest first.
+
+| Subcommand                            | Does                                                                         |
+|---------------------------------------|------------------------------------------------------------------------------|
+| `hist list [{options}]`               | List history entries. Takes the same query flags as above.                   |
+| `hist pull [--ex]`                    | Reload the in-memory cache from the database. `--ex` pulls ex-mode history.   |
+| `hist import [-f] [{source}]`         | Import history from another shell. See below.                                |
+| `hist export`                         | Dump every branch and entry as JSON on stdout.                               |
+| `hist branch [{name}]`                | List branches, marking the current one with `*`; with `{name}`, create it.   |
+| `hist branch -d {name}`               | Delete a branch. Use `-D` to force deletion of an unmerged branch.           |
+| `hist checkout [-b] [--orphan] {br}`  | Switch to a branch. `-b` creates it first, `--orphan` starts it empty.       |
+| `hist merge {branch}`                 | Merge another branch's entries into the current one.                         |
+
+### Branching
+
+History is organized into branches, like `git`. Each session is on a current branch (`main` by default), and listings, searching and `!` recall all operate on that branch. Only shell command history is branched — ex-mode history is not.
 
 ## Importing Command History
 
-As noted above, the `hist` builtin supports importing history from known existing shell history formats. `shed` currently supports importing shell history from `bash`, `zsh`, and `fish`. The `hist` command's `--import <src>` flag can take either a shell name, or a literal path to a file as arguments. When given a shell name, it will check that shell's default location for the history file. When given a file, it will attempt to identify the format and then deserialize if it is well formed.
+As noted above, the `hist` builtin supports importing history from known existing shell history formats. `shed` currently supports importing shell history from `bash`, `zsh`, and `fish`. The `hist import` subcommand can take either a shell name, or a literal path to a file as its argument. When given a shell name, it will check that shell's default location for the history file. When given a file, it will attempt to identify the format and then deserialize if it is well formed.
 
 ## Using History
 

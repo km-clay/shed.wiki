@@ -15,7 +15,7 @@ shopt highlight.enable=false      # turn highlighting off entirely
 
 ## Color Descriptions
 
-Every `highlight.*` color takes a **style description**: a space-separated list of style words that combine into one style. This is the exact same grammar used by the prompt's `\c{...}` escape (see [[Prompt]]), so anything you learn here works there too.
+Every `highlight.*` color takes a **style description**: a space-separated list of style words that combine into one style. This is the exact same grammar used by the prompt's `\c{...}` escape (see [Prompt](./Prompt)), so anything you learn here works there too.
 
 A description is built from these pieces, in any order:
 
@@ -74,7 +74,7 @@ Each category below is a `highlight.*` option. Setting it changes the color of t
 
 The `argument_file` styling depends on `highlight.check_files` being enabled - it's what lets `shed` know an argument points at a real file. Likewise, `highlight.directory` (command-position directories) relies on both `check_files` and `core.autocd`. If you turn `check_files` off for speed, both fall back to the plain `argument`/`invalid_command` styling.
 
-Since every value is a full color description, you can restyle the whole editor to match a theme by dropping a block of `shopt highlight.*` lines into your rc file (see [[Configuration]]) - or snapshot your live colors into one with `genrc -s`.
+Since every value is a full color description, you can restyle the whole editor to match a theme by dropping a block of `shopt highlight.*` lines into your rc file (see [Configuration](./Configuration)) - or snapshot your live colors into one with `genrc -s`.
 
 ## Command Wrappers
 
