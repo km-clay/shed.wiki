@@ -44,7 +44,7 @@ catch
 ```
 In this case, the `catch` arm will do nothing, and the script will continue executing after the `try` block. This can be used in scripts that have `set -e` enabled to create "safe zones" where errors won't blow up the script, so you can avoid having to spam `|| true` after every command.
 
-## The `defer` Block
+## The `defer` Keyword
 
 The `defer` keyword allows you to register a command to be executed once a scope is exited. Deferred commands fire in LIFO order (most recently registered first) regardless of whether the scope exits normally, via `return`, `break`/`continue`, `exit`, etc. It will also make a best-effort attempt at firing even in the event of a forced close, via signal or something similar.
 
@@ -120,10 +120,12 @@ If you wish to defer a command that expands lazily at execution time, use `eval`
 
 ```bash
 x=before
-defer eval 'echo "$x"'
+defer eval ^(echo "$x")
 x=after
 exit 0 # prints "after"
 ```
+
+(the `^(...)` syntax is identical to single quotes, but is parsed as shell syntax)
 
 #### Error Handling
 
@@ -170,7 +172,7 @@ This invariant holds for any arbitrary input. SQR allows for extremely composabl
 
 The structure is not limited to a single layer. Because `quote` is total and reversible, and its output is itself just a string, a whole quoted record can be embedded as a *single field* of another record. `unquote` peels exactly one layer, so `quote` and `unquote` compose: a field can hold a sub-table, whose fields can hold further sub-tables, to any depth. The flat one-layer table generalizes to arbitrarily nested trees.
 
-The nesting can be heterogeneous — a scalar field can sit right beside a field that is an entire sub-record:
+The nesting can be heterogeneous; a scalar field can sit right beside a field that is an entire sub-record:
 
 ```sh
 hobbies=("reading" "rock climbing")
@@ -188,13 +190,13 @@ quote "${person[@]}" | unquote
 #   rock climbing
 ```
 
-One `$(quote ...)` nests a level on the way in; one `unquote` unwinds it on the way out. This is the same mechanism Tcl lists and Lisp S-expressions use — structure is carried in a plain string, and sub-structures nest because quoting round-trips losslessly.
+One `$(quote ...)` nests a level on the way in; one `unquote` unwinds it on the way out. This is the same mechanism Tcl lists and Lisp S-expressions use; structure is carried in a plain string, and sub-structures nest because quoting round-trips losslessly.
 
 Three things to keep in mind:
 
 - **Depth is schema, not self-describing.** The bytes carry no type or depth tags: `alice 'reading ...'` does not announce that field 2 is a nested table. A consumer unwinds a *known* shape by unquoting the right fields the right number of times; it cannot generically parse an unknown shape the way a bracketed format like JSON can.
 - **Escaping compounds per level.** Each layer re-escapes the previous layer's quotes (`'` becomes `'\''`, and those characters are escaped again at the next level), so encoded size grows geometrically with depth for quote-dense data. A few levels are cheap; deep trees are not free.
-- **Inner newlines live inside a field.** If a nested field is a multi-record sub-table, its record-separating newlines sit *inside* one outer field, so the outer stream's line boundaries no longer align with the inner records. Don't read the outer stream line-by-line expecting the inner structure to line up — unquote the field first, then process it.
+- **Inner newlines live inside a field.** If a nested field is a multi-record sub-table, its record-separating newlines sit *inside* one outer field, so the outer stream's line boundaries no longer align with the inner records. Don't read the outer stream line-by-line expecting the inner structure to line up; unquote the field first, then process it.
 
 ## Byte Operations
 
@@ -219,36 +221,22 @@ Here are the main primitives that `shed` exposes for this:
 
 More info on any of the commands listed here can be found using the `help` command, on the builtins page.
 
-These tools compose quite cleanly, for instance:
+`pack` and `unpack` provide a compact interface for encoding/decoding raw binary. Both commands take a struct definition as their arguments. `unpack` slices binary input and assigns the fields to an array. `pack` takes the content of an array and encodes it into binary according to the field structure.
+
+The "struct definitions" can use a simple type system instead of using raw byte lengths. Info on the available types can be found with `help unpack-types`.
 
 ```bash
 STRUCT=(
-    name=16
-    offset=4
-    +8 # skip padding
-    length=4
+    name=16/str # null-terminated string
+    offset=u32  # unsigned 32-bit integer
+    +8          # padding
+    length=u32  # unsigned 32-bit integer
 )
 
 while unpack -A record "${STRUCT[@]}"; do
-    : # operate on the fields of `record`
-done
-```
-
-`unpack` deliberately leaves fields as raw bytes, so decoding must happen after the slicing:
-
-```bash
-while unpack -A record "${STRUCT[@]}"; do
-    # read the null-terminated name from $record[name], store it in $name
-    thru --until $'\0' <@record[name] >@name
-
-    # read the offset bytes from $record[offset], store it in $off
-    readint -T u32 <@record[offset] >@off
-    # same with length
-    readint -T u32 <@record[length] >@len
-
-    echo "the name is: $name"
-    echo "the offset is: $off"
-    echo "the length is: $len"
+    echo "the name is: ${record[name]}"
+    echo "the offset is: ${record[offset]}"
+    echo "the length is: ${record[length]}"
 done
 ```
 
@@ -291,7 +279,7 @@ thru --take 65536 <&5 >@slice
 
 The binary toolchain not only gives us extremely precise control over input and output to the shell, but lets us do so with performance that is genuinely uncharacteristic of shell scripts.
 
-With this set of tools, the shell is capable of independently and cleanly operating on raw binary streams using zero external commands. As an example of what this enables us to do, here's a blog post where I use `seek` and `thru` to slice raw binary out of a blob file and use it to directly build `.wav` files: [Writing a Binary Parser in shed](https://km-clay.github.io/2026/09/21/shed-binary-parser.html). Note: this example uses an outdated version of the toolchain, the examples won't be directly executable on the current version of `shed`. There is a followup post which translates the script to current idioms: [Writing a Better Binary Parser in shed](https://km-clay.github.io/2026/09/28/better-binary-parser.html) (planning another followup that uses `pack`/`unpack` to replace the manual field slicing).
+With this set of tools, the shell is capable of independently and cleanly operating on raw binary streams using zero external commands. As an example of what this enables us to do, here's a blog post where I use `seek` and `thru` to slice raw binary out of a blob file and use it to directly build `.wav` files: [Writing a Binary Parser in shed](https://km-clay.github.io/2026/09/21/shed-binary-parser.html). Note: this example uses an outdated version of the toolchain, the examples won't be directly executable on the current version of `shed`, but the ideas behind the implementation remain basically the same.
 
 The practical effect is that the parsing of the binary data becomes effectively free. Decoding one 52-byte record (ten fields, a null terminated string, eight little-endian integers) happens entirely inside the shell with zero fork overhead.
 

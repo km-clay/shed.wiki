@@ -93,9 +93,11 @@ greet() { printf 'hello %s\n' "$1"; }
 
 while true; do
     # it inherits the parent's state, so shell functions and variables are all fair game
-    accept "$lfd" 'read line; greet "$line"'
+    accept "$lfd" ^(read line; greet "$line")
 done
 ```
+
+(The `^(...)` syntax is identical to single quotes, but parsed as shell syntax)
 
 ### Connection Multiplexing
 
