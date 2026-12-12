@@ -18,7 +18,7 @@ Ex mode is a secondary command prompt that can be accessed as a peripheral to th
 | `:d`                           | Delete the targeted line(s).                                                           |
 | `:y`                           | Yank (copy) the targeted line(s).                                                      |
 | `:pu`                          | Put (paste) the yanked line(s) after the current line.                                 |
-| `:expand`/`:!expand`           | Perform shell expansion on the current buffer. `!` will remove quotes and split words  |
+| `:expand`/`:expand!`           | Perform shell expansion on the current buffer. `!` will remove quotes and split words  |
 | `:help {topic}`                | Runs the `help` builtin for the given `topic`                                          |
 | `:stash [pop]`                 | Save and recall in-progress commands. Check `help stash` for more info                 |
 | `:m {addr}`                    | Move the targeted line(s) to after `addr`.                                             |
